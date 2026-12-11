@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a reduced content $a=(a_1,\\ldots,a_m)$ with $m\\ge 1$ and $a_i\\ge 1$, where $a_i$ is the multiplicity of the $i$-th smallest occupied rank.",
+      "id": "positive-ordered-content",
+      "lean_fragment": "  ∀ (m : ℕ) (content : Fin m → ℕ), 0 < m → (∀ i : Fin m, 0 < content i) →\n    let n := Finset.sum Finset.univ content",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The occupied competition ranks are $q_i=1+\\sum_{j<i}a_j$. Relabeling $q_i$ by $i$ is a bijection to words with $a_i$ copies of $i$. This preserves strict descents, which are the run boundaries, and the strict order of run leaders.",
+      "id": "competition-ranks-and-content",
+      "lean_fragment": "def weakAscentAdmissible {n m : ℕ} (content : Fin m → ℕ) (word : Fin n → Fin m) : Prop :=\n  (∀ rank : Fin m, (Finset.univ.filter (fun i : Fin n => word i = rank)).card = content rank) ∧\n    (∀ i j : Fin n, i < j → weakAscentRunLeader word i → weakAscentRunLeader word j →\n      word i < word j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A weak-ascent run is a maximal contiguous nondecreasing block.",
+      "id": "maximal-weak-ascent-runs",
+      "lean_fragment": "def weakAscentRunLeader {n m : ℕ} (word : Fin n → Fin m) (i : Fin n) : Prop :=\n  ∀ previous : Fin n, previous.val + 1 = i.val → word i < word previous\n\nnoncomputable def weakAscentRunCount {n m : ℕ} (word : Fin n → Fin m) : ℕ := by\n  classical\n  exact (Finset.univ.filter (weakAscentRunLeader word)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require the first entries of successive runs to be strictly increasing.",
+      "id": "strictly-increasing-run-leaders",
+      "lean_fragment": "    (∀ i j : Fin n, i < j → weakAscentRunLeader word i → weakAscentRunLeader word j →\n      word i < word j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix a reduced content $a=(a_1,\\ldots,a_m)$ with $m\\ge 1$ and $a_i\\ge 1$, where $a_i$ is the multiplicity of the $i$-th smallest occupied rank. Set $A_t=\\sum_{i=t+1}^m a_i$. Determine the sharp bound on the number of runs. Show that the largest possible count is\n$$\nR(a)=\\min\\left(\\{m\\}\\cup\n\\left\\{t-1+\\left\\lfloor\\frac{A_t+1}{2}\\right\\rfloor : 2\\le t\\le m\\right\\}\\right).\n$$",
+      "id": "suffix-and-maximum-formula",
+      "lean_fragment": "def weakAscentSuffix {m : ℕ} (content : Fin m → ℕ) (t : ℕ) : ℕ :=\n  Finset.sum (Finset.univ.filter (fun i : Fin m => t < i.val + 1)) content\n\ndef weakAscentMaximum {m : ℕ} (content : Fin m → ℕ) : ℕ :=\n  List.foldl Nat.min m ((List.range (m - 1)).map (fun k =>\n    k + 1 + (weakAscentSuffix content (k + 2) + 1) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "That is, every ranking of the specified kind has at most $R(a)$ runs",
+      "id": "universal-upper-bound",
+      "lean_fragment": "    (∀ word : Fin n → Fin m,\n      weakAscentAdmissible content word → weakAscentRunCount word ≤ maximum) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "some such ranking has exactly $R(a)$ runs. The least integer strictly greater than every run count is therefore $R(a)+1$.",
+      "id": "attainment-and-least-strict-bound",
+      "lean_fragment": "    (∀ word : Fin n → Fin m,\n      weakAscentAdmissible content word → weakAscentRunCount word ≤ maximum) ∧\n    (∃ word : Fin n → Fin m,\n      weakAscentAdmissible content word ∧ weakAscentRunCount word = maximum)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-961133a520c35c20bdcad8e5fa2fa1d5bfe2be8a",
+  "reading": {
+    "en": {
+      "contribution": "The formalization expresses an attained maximum for every positive reduced content. The formula takes the minimum of the number of occupied ranks and the terms for thresholds from the second occupied rank through the last. For each term, add one to the total multiplicity after the threshold, divide the result by two and round down, then add the threshold index minus one. The successor of the attained maximum is the least strict integer upper bound.",
+      "credit": "Kenny Barrese, Jennifer Elder, Pamela E. Harris, and Anthony Simpson posed the question in their accepted manuscript. The fixed Trureturing dossier gives the suffix formula, the upper-bound argument, and the construction attaining the bound.",
+      "motivation": "Given the multiplicities of the occupied ranks in order, determine how many maximal nondecreasing blocks can occur when the first entries of the blocks increase strictly.",
+      "statement": "A Fubini ranking on $n\\ge 1$ competitors is a word of length $n$ in which each entry is one plus the number of entries strictly smaller than it. A weak-ascent run is a maximal contiguous nondecreasing block. Require the first entries of successive runs to be strictly increasing.\n\nFix a reduced content $a=(a_1,\\ldots,a_m)$ with $m\\ge 1$ and $a_i\\ge 1$, where $a_i$ is the multiplicity of the $i$-th smallest occupied rank. Set $A_t=\\sum_{i=t+1}^m a_i$. Determine the sharp bound on the number of runs. Show that the largest possible count is\n$$\nR(a)=\\min\\left(\\{m\\}\\cup\n\\left\\{t-1+\\left\\lfloor\\frac{A_t+1}{2}\\right\\rfloor : 2\\le t\\le m\\right\\}\\right).\n$$\nThat is, every ranking of the specified kind has at most $R(a)$ runs and some such ranking has exactly $R(a)$ runs. The least integer strictly greater than every run count is therefore $R(a)+1$.",
+      "title": "Sharp run bound for fixed-content Fubini rankings with weak ascents"
+    },
+    "zh": {
+      "contribution": "形式化要求每个正重数向量都能达到所给最大段数。公式在实际出现的名次数和各阈值项之间取最小值，阈值从第二个实际出现的名次取到最后一个。每项先将阈值之后的重数之和加一，再除以二向下取整，最后加上阈值序号减一。最大段数加一就是严格大于所有可取段数的最小整数。",
+      "credit": "Kenny Barrese、Jennifer Elder、Pamela E. Harris 和 Anthony Simpson 在接受稿中提出这个问题。Trureturing 的固定档案给出了后缀公式、上界论证以及达到上界的构造。",
+      "motivation": "给定按名次从小到大排列的重数，当各段首项严格递增时，求一个福比尼排名最多可以分成多少个极大的连续非递减段。",
+      "statement": "在 $n\\ge 1$ 名参赛者的福比尼排名中，排名序列长为 $n$，每项等于严格小于该项的项数再加一。弱上升段是极大的连续非递减子段。要求各段的首项从左到右严格递增。\n\n固定约化内容 $a=(a_1,\\ldots,a_m)$，其中 $m\\ge 1$、$a_i\\ge 1$，且 $a_i$ 是第 $i$ 小的实际出现名次的重数。记 $A_t=\\sum_{i=t+1}^m a_i$。求弱上升段数的最紧上界，并证明段数的最大值为\n$$\nR(a)=\\min\\left(\\{m\\}\\cup\n\\left\\{t-1+\\left\\lfloor\\frac{A_t+1}{2}\\right\\rfloor : 2\\le t\\le m\\right\\}\\right).\n$$\n也就是说，每个符合条件的排名至多有 $R(a)$ 段，且至少有一个这样的排名恰有 $R(a)$ 段。因此，严格大于所有可取段数的最小整数是 $R(a)+1$。",
+      "title": "固定内容的福比尼排名中弱上升段数的最紧上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-025022-DE00-FubiniFixedContentWeakAscentRunBound",
+  "review_scope": {
+    "boundary_cases": "One occupied rank gives a nonempty constant word with one run and an empty threshold range. At the last threshold for larger support the suffix is empty, recovering the source support bound.",
+    "correspondence": {
+      "conclusion": "The suffix minimum bounds every admissible word and equals the run count of some admissible word, giving the least strict integer upper bound upon taking its successor.",
+      "correspondence": "The strictly increasing map from packed labels to occupied competition ranks is determined by preceding multiplicities. It preserves and reflects equality, the descent boundaries and leader order, so the two target obligations concern the same rankings as the question.",
+      "definitions": "The source uses competition ranks, maximal contiguous nondecreasing blocks, and strictly increasing run leaders. The target uses packed labels and counts the first position and all positions immediately following a strict descent.",
+      "hypotheses": "The target ranges over each positive support size with a positive ordered multiplicity for every occupied rank, and fixes the word length to their sum. The admissibility predicate also requires those multiplicities and strictly ordered leaders.",
+      "reviewer": "site-review-IZrKvF2m_t8PhyF2gOR30ZII0tnJY-6qVOXxfPrYVbY",
+      "scope": "The target answers the fixed-content extremal question posed by the four paper authors. The fixed Trureturing dossier supplies the explicit value and both directions. The adjacent strict-ascent and enumeration questions have distinct scopes.",
+      "source_statement": "The accepted manuscript asks in Section 6, parenthesized item (5), for a strict upper bound on weak-ascent runs in a strictly flattened ranking with given content. Section 5.2 explains that attainment at the earlier support bound is unresolved."
+    },
+    "dependencies": "The reading uses the paper's Sections 1 and 2, Definitions 3.1 and 3.3, Lemma 3.4, and Lemmas 5.3 and 5.4. The formula and sharpness are in the fixed Trureturing dossier. The frozen target imports Mathlib.",
+    "domains": "Source rankings have positive length and positive reduced multiplicities. Lean words use finite ordered types for positions and labels and use natural numbers for multiplicities, thresholds, and counts.",
+    "nonvacuity": "For each allowed content, arranging the prescribed copies in increasing order produces one weak-ascent run and satisfies the single leader condition.",
+    "preparer": "site-publication-961133a520c35c20bdcad8e5fa2fa1d5bfe2be8a",
+    "reviewer": "site-review-IZrKvF2m_t8PhyF2gOR30ZII0tnJY-6qVOXxfPrYVbY",
+    "source_sha256": "be4ff50ac53add3f5d04c65bcca14fed8319d0d4d00072ff560d60b893e8abaf",
+    "target_digest": "11cf3034cb08a185b53d3fe7278a10818c7fcbfaefcc4cf15ed38dd9385c4dc7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kenny Barrese",
+      "Jennifer Elder",
+      "Pamela E. Harris",
+      "Anthony Simpson"
+    ],
+    "locator": "Enumerating flat Fubini rankings, accepted manuscript, p. 23, Section 6, parenthesized future-work item (5).",
+    "path": "README.md",
+    "prior_credit": "Barrese, Elder, Harris, and Simpson posed the question. The fixed Trureturing dossier gives the suffix formula and proves its sharpness by counting positions and constructing rankings.",
+    "revision": "961133a520c35c20bdcad8e5fa2fa1d5bfe2be8a",
+    "sha256": "be4ff50ac53add3f5d04c65bcca14fed8319d0d4d00072ff560d60b893e8abaf"
+  },
+  "source_digest": "be4ff50ac53add3f5d04c65bcca14fed8319d0d4d00072ff560d60b893e8abaf",
+  "sources": {
+    "README.md": {
+      "sha256": "be4ff50ac53add3f5d04c65bcca14fed8319d0d4d00072ff560d60b893e8abaf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef weakAscentRunLeader {n m : ℕ} (word : Fin n → Fin m) (i : Fin n) : Prop :=\n  ∀ previous : Fin n, previous.val + 1 = i.val → word i < word previous\n\nnoncomputable def weakAscentRunCount {n m : ℕ} (word : Fin n → Fin m) : ℕ := by\n  classical\n  exact (Finset.univ.filter (weakAscentRunLeader word)).card\n\ndef weakAscentAdmissible {n m : ℕ} (content : Fin m → ℕ) (word : Fin n → Fin m) : Prop :=\n  (∀ rank : Fin m, (Finset.univ.filter (fun i : Fin n => word i = rank)).card = content rank) ∧\n    (∀ i j : Fin n, i < j → weakAscentRunLeader word i → weakAscentRunLeader word j →\n      word i < word j)\n\ndef weakAscentSuffix {m : ℕ} (content : Fin m → ℕ) (t : ℕ) : ℕ :=\n  Finset.sum (Finset.univ.filter (fun i : Fin m => t < i.val + 1)) content\n\ndef weakAscentMaximum {m : ℕ} (content : Fin m → ℕ) : ℕ :=\n  List.foldl Nat.min m ((List.range (m - 1)).map (fun k =>\n    k + 1 + (weakAscentSuffix content (k + 2) + 1) / 2))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (content : Fin m → ℕ), 0 < m → (∀ i : Fin m, 0 < content i) →\n    let n := Finset.sum Finset.univ content\n    let maximum := weakAscentMaximum content\n    (∀ word : Fin n → Fin m,\n      weakAscentAdmissible content word → weakAscentRunCount word ≤ maximum) ∧\n    (∃ word : Fin n → Fin m,\n      weakAscentAdmissible content word ∧ weakAscentRunCount word = maximum)\n",
+    "state": "preparing",
+    "target_digest": "11cf3034cb08a185b53d3fe7278a10818c7fcbfaefcc4cf15ed38dd9385c4dc7"
+  },
+  "target_id": "proposition"
+}
