@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-025022-DE00-FubiniFixedContentWeakAscentRunBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A Fubini ranking on $n\\ge 1$ competitors is a word of length $n$ in which each entry is one plus the number of entries strictly smaller than it. A weak-ascent run is a maximal contiguous nondecreasing block. Require the first entries of successive runs to be strictly increasing.\n\nFix a reduced content $a=(a_1,\\ldots,a_m)$ with $m\\ge 1$ and $a_i\\ge 1$, where $a_i$ is the multiplicity of the $i$-th smallest occupied rank. Set $A_t=\\sum_{i=t+1}^m a_i$. Determine the sharp bound on the number of runs. Show that the largest possible count is\n$$\nR(a)=\\min\\left(\\{m\\}\\cup\n\\left\\{t-1+\\left\\lfloor\\frac{A_t+1}{2}\\right\\rfloor : 2\\le t\\le m\\right\\}\\right).\n$$\nThat is, every ranking of the specified kind has at most $R(a)$ runs and some such ranking has exactly $R(a)$ runs. The least integer strictly greater than every run count is therefore $R(a)+1$.",
+          "title": "Sharp run bound for fixed-content Fubini rankings with weak ascents",
+          "value": "Determines the attainable maximum for each ordered list of rank multiplicities when runs allow ties and their leaders strictly increase."
+        },
+        "zh": {
+          "statement": "在 $n\\ge 1$ 名参赛者的福比尼排名中，排名序列长为 $n$，每项等于严格小于该项的项数再加一。弱上升段是极大的连续非递减子段。要求各段的首项从左到右严格递增。\n\n固定约化内容 $a=(a_1,\\ldots,a_m)$，其中 $m\\ge 1$、$a_i\\ge 1$，且 $a_i$ 是第 $i$ 小的实际出现名次的重数。记 $A_t=\\sum_{i=t+1}^m a_i$。求弱上升段数的最紧上界，并证明段数的最大值为\n$$\nR(a)=\\min\\left(\\{m\\}\\cup\n\\left\\{t-1+\\left\\lfloor\\frac{A_t+1}{2}\\right\\rfloor : 2\\le t\\le m\\right\\}\\right).\n$$\n也就是说，每个符合条件的排名至多有 $R(a)$ 段，且至少有一个这样的排名恰有 $R(a)$ 段。因此，严格大于所有可取段数的最小整数是 $R(a)+1$。",
+          "title": "固定内容的福比尼排名中弱上升段数的最紧上界",
+          "value": "在段内允许相等、各段首项严格递增的条件下，确定每组有序名次重数所能达到的最大段数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kenny Barrese",
+          "Jennifer Elder",
+          "Pamela E. Harris",
+          "Anthony Simpson"
+        ],
+        "locator": "Enumerating flat Fubini rankings, accepted manuscript, p. 23, Section 6, parenthesized future-work item (5).",
+        "path": "README.md",
+        "prior_credit": "Barrese, Elder, Harris, and Simpson posed the question. The fixed Trureturing dossier gives the suffix formula and proves its sharpness by counting positions and constructing rankings.",
+        "revision": "961133a520c35c20bdcad8e5fa2fa1d5bfe2be8a",
+        "sha256": "be4ff50ac53add3f5d04c65bcca14fed8319d0d4d00072ff560d60b893e8abaf"
+      },
+      "state": "preparing",
+      "target_digest": "11cf3034cb08a185b53d3fe7278a10818c7fcbfaefcc4cf15ed38dd9385c4dc7"
+    }
+  }
 }
