@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single occupied label is permitted. The positivity of the data makes the number of positions at least one.",
+      "clause": "positive-ordered-content",
+      "conclusion": "The two run-count obligations are asserted for each entire positive reduced content separately.",
+      "definitions": "The index order of Fin m represents the increasing order of the occupied ranks. Summing the multiplicities fixes the number of word positions.",
+      "dependencies": "The finite sum uses the natural multiplicities. Definitions 3.1 and 3.3 and Lemma 3.4 identify the matching source domain.",
+      "hypotheses": "The target requires a positive support size and a positive multiplicity for every finite index.",
+      "nonvacuity": "Each permitted ordered content is realized by repeating the labels in increasing order with their prescribed multiplicities.",
+      "quantifiers": "The target quantifies over every natural support size and every function from its finite ordered index type to natural multiplicities.",
+      "scope_and_credit": "The paper asks for a fixed-content bound. Reduced content retains the order of the multiplicities and determines the full source content.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first occupied rank is one. With a singleton support the inverse relabeling sends every position to rank one.",
+      "clause": "competition-ranks-and-content",
+      "conclusion": "Order-preserving relabeling in either direction gives the stated bijection and preserves equality, descents, and the order of run leaders.",
+      "definitions": "An occupied competition rank is one plus the total multiplicity of earlier ranks. The corresponding packed label has the same position in the order of occupied ranks.",
+      "dependencies": "The bijection follows from the competition-rank convention and the reconstruction of the full content in Definition 3.3 and Lemma 3.4.",
+      "hypotheses": "The multiplicities are positive, so successive occupied competition ranks strictly increase. Admissibility enforces exactly the prescribed number of copies of each packed label.",
+      "nonvacuity": "The nondecreasing packed word corresponds to the explicitly realized competition ranking from Lemma 3.4.",
+      "quantifiers": "For each word the multiplicity clause quantifies over every packed label. The same relabeling applies at each position of the word.",
+      "scope_and_credit": "The packed model implements the competition rankings used by Barrese, Elder, Harris, and Simpson for their given-content question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the initial position no predecessor satisfies the adjacency equality, so it is counted. Any later position has a unique immediate predecessor.",
+      "clause": "maximal-weak-ascent-runs",
+      "conclusion": "The strict inequality compares the current label to the preceding label in the descent direction. The filter counts each block exactly once.",
+      "definitions": "A maximal nondecreasing block begins at the first position or immediately after a strict descent. Counting those starts counts the blocks.",
+      "dependencies": "This is the maximal-contiguous-subword convention of Section 2, using the linear order of the packed labels.",
+      "hypotheses": "Words have positive length and their entries belong to a finite linearly ordered set. An adjacent equal pair stays within a weak-ascent run.",
+      "nonvacuity": "A nonempty nondecreasing word contributes its initial position and has exactly one maximal weak-ascent run.",
+      "quantifiers": "The predicate checks the immediately preceding position for any index in the word. The count ranges over all positions.",
+      "scope_and_credit": "Section 2 and the explicit weak-ascent wording of item (5) fix the rule for equal adjacent entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a word with one run there is no pair of distinct starts, so its leader-order condition holds.",
+      "clause": "strictly-increasing-run-leaders",
+      "conclusion": "The Lean condition is precisely strict increase of run leaders from left to right.",
+      "definitions": "A leader is the entry at a run start. Strict inequalities on successive leaders imply strict inequalities on every ordered pair by transitivity.",
+      "dependencies": "This equivalence uses transitivity of the strict order on Fin m, which is preserved by the competition-rank relabeling.",
+      "hypotheses": "Both positions must be starts, with the first position of the pair strictly earlier in the word.",
+      "nonvacuity": "The sorted word realizes any positive content with one run and therefore satisfies the leader condition.",
+      "quantifiers": "The second admissibility clause checks all ordered pairs of start positions, so it includes each pair of successive starts.",
+      "scope_and_credit": "The paper's Section 2 flattening convention and the explicit wording of item (5) impose strict increase of leaders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For support size one the range is empty and the minimum is one. At the final threshold the suffix sum is zero and its term is one less than the support size.",
+      "clause": "suffix-and-maximum-formula",
+      "conclusion": "The index change makes the additive term k plus one equal to t minus one. Natural division by two gives the floor of the suffix sum plus one divided by two.",
+      "definitions": "The suffix includes precisely the ranks whose one-based index exceeds the threshold. The fold takes the minimum of the support size and all threshold terms.",
+      "dependencies": "The formula uses a finite sum, a finite minimum, and natural division. The fixed Trureturing dossier writes the same explicit answer in Exact spectrum.",
+      "hypotheses": "The support size is positive. The range of length one less than the support size gives the required thresholds after adding two to its zero-based indices.",
+      "nonvacuity": "The support-size term is always present. All threshold terms are at least one, so the formula is defined and gives a positive candidate.",
+      "quantifiers": "The bound is computed for each content using every threshold from two through the support size, with the support size itself always included.",
+      "scope_and_credit": "The authors posed the extremal question. Trureturing supplies this explicit formula as an answer to that question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When only one label occurs, a nonempty constant word has only its initial start, and the formula gives one.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The run count is less than or equal to the suffix formula. This is the upper-bound direction of the sharpness assertion.",
+      "definitions": "The admissibility antecedent combines exact multiplicities and strictly increasing leaders. The count is the number of weak-ascent run starts.",
+      "dependencies": "The frozen statement invokes weakAscentMaximum and the admissibility and counting definitions. The dossier supplies the corresponding upper-bound argument.",
+      "hypotheses": "The universal implication uses the fixed length and support, together with the shared positive-content assumptions.",
+      "nonvacuity": "Admissible words exist because sorting the prescribed copies gives a single run and satisfies all content counts.",
+      "quantifiers": "For every permitted positive content the first conjunct checks all words of the length prescribed by that content.",
+      "scope_and_credit": "Lemma 5.4 gives a support-size bound. The sharper formula for each ordered content is the upper-bound part of the dossier answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one occupied rank the constant word attains one and the least strict integer upper bound is two.",
+      "clause": "attainment-and-least-strict-bound",
+      "conclusion": "Equality for the witness and the universal inequality make the computed value the maximum. Its successor is the least integer strictly above all run counts.",
+      "definitions": "The existential witness has exactly the prescribed multiplicities and strictly increasing leaders. Its run count equals the computed maximum.",
+      "dependencies": "The successor conclusion follows from the order on integers once the attained maximum is known. The frozen Lean target expresses it through the universal and existential conjuncts.",
+      "hypotheses": "The witness lies in the same finite word domain and is governed by the same admissibility predicate as the universal bound.",
+      "nonvacuity": "Lemma 5.3 supplies a one-run ranking for every content. The dossier gives a construction attaining the formula for each content.",
+      "quantifiers": "For every permitted positive content the second conjunct asserts existence of an admissible word at the maximum, under the same content as the universal conjunct.",
+      "scope_and_credit": "Section 6 item (5) asks for the strict bound, with attainment unresolved after Lemma 5.4. The fixed Trureturing dossier provides the matching attainment direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a62eefffcec0f4f3a98d0dc100d08661a241da253c637fc8cc84671dce7ae4a",
+  "repository": "lean4human/L4H-20261211-025022-DE00-FubiniFixedContentWeakAscentRunBound",
+  "reviewer_operation": "site-review-IZrKvF2m_t8PhyF2gOR30ZII0tnJY-6qVOXxfPrYVbY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The accepted manuscript's page 23 parenthesized item (5) asks for a strict upper bound for a fixed content, and the discussion after Lemma 5.4 leaves sharpness of the support bound undetermined. The definition of competition ranks on page 2 and Definitions 3.1 and 3.3 and Lemma 3.4 recover the occupied ranks from their ordered positive multiplicities. Section 2 specifies maximal contiguous nondecreasing blocks and strictly increasing leaders. In the frozen target the order-preserving packing gives precisely these boundaries and leader comparisons. The conjunction gives a universal upper estimate and attainment for the same content. The successor of that attained maximum therefore answers the original strict-bound question. The exact suffix formula and both directions are supplied by the fixed Trureturing dossier, with the original question credited to Barrese, Elder, Harris, and Simpson.",
+  "source_digest": "be4ff50ac53add3f5d04c65bcca14fed8319d0d4d00072ff560d60b893e8abaf",
+  "target_id": "proposition"
+}

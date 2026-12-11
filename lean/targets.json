@@ -24,6 +24,30 @@
           "value": "在段内允许相等、各段首项严格递增的条件下，确定每组有序名次重数所能达到的最大段数。"
         }
       },
+      "review": {
+        "boundary_cases": "One occupied rank gives a nonempty constant word with one run and an empty threshold range. At the last threshold for larger support the suffix is empty, recovering the source support bound.",
+        "correspondence": {
+          "conclusion": "The suffix minimum bounds every admissible word and equals the run count of some admissible word, giving the least strict integer upper bound upon taking its successor.",
+          "correspondence": "The strictly increasing map from packed labels to occupied competition ranks is determined by preceding multiplicities. It preserves and reflects equality, the descent boundaries and leader order, so the two target obligations concern the same rankings as the question.",
+          "definitions": "The source uses competition ranks, maximal contiguous nondecreasing blocks, and strictly increasing run leaders. The target uses packed labels and counts the first position and all positions immediately following a strict descent.",
+          "hypotheses": "The target ranges over each positive support size with a positive ordered multiplicity for every occupied rank, and fixes the word length to their sum. The admissibility predicate also requires those multiplicities and strictly ordered leaders.",
+          "reviewer": "site-review-IZrKvF2m_t8PhyF2gOR30ZII0tnJY-6qVOXxfPrYVbY",
+          "scope": "The target answers the fixed-content extremal question posed by the four paper authors. The fixed Trureturing dossier supplies the explicit value and both directions. The adjacent strict-ascent and enumeration questions have distinct scopes.",
+          "source_statement": "The accepted manuscript asks in Section 6, parenthesized item (5), for a strict upper bound on weak-ascent runs in a strictly flattened ranking with given content. Section 5.2 explains that attainment at the earlier support bound is unresolved."
+        },
+        "dependencies": "The reading uses the paper's Sections 1 and 2, Definitions 3.1 and 3.3, Lemma 3.4, and Lemmas 5.3 and 5.4. The formula and sharpness are in the fixed Trureturing dossier. The frozen target imports Mathlib.",
+        "domains": "Source rankings have positive length and positive reduced multiplicities. Lean words use finite ordered types for positions and labels and use natural numbers for multiplicities, thresholds, and counts.",
+        "evidence": {
+          "audit_sha256": "1af61f4f39f3a33047774d614f7299e78628bb510fb15d1e7fc82712e25acaca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a62eefffcec0f4f3a98d0dc100d08661a241da253c637fc8cc84671dce7ae4a"
+        },
+        "nonvacuity": "For each allowed content, arranging the prescribed copies in increasing order produces one weak-ascent run and satisfies the single leader condition.",
+        "preparer": "site-publication-961133a520c35c20bdcad8e5fa2fa1d5bfe2be8a",
+        "reviewer": "site-review-IZrKvF2m_t8PhyF2gOR30ZII0tnJY-6qVOXxfPrYVbY",
+        "source_sha256": "be4ff50ac53add3f5d04c65bcca14fed8319d0d4d00072ff560d60b893e8abaf",
+        "target_digest": "11cf3034cb08a185b53d3fe7278a10818c7fcbfaefcc4cf15ed38dd9385c4dc7"
+      },
       "source": {
         "authors": [
           "Kenny Barrese",
@@ -37,7 +61,7 @@
         "revision": "961133a520c35c20bdcad8e5fa2fa1d5bfe2be8a",
         "sha256": "be4ff50ac53add3f5d04c65bcca14fed8319d0d4d00072ff560d60b893e8abaf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "11cf3034cb08a185b53d3fe7278a10818c7fcbfaefcc4cf15ed38dd9385c4dc7"
     }
   }
